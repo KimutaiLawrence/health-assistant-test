@@ -1,0 +1,31 @@
+# Core Flask dependencies (keep these - they work)
+Flask==3.1.2
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.2
+Werkzeug==3.1.3
+Jinja2==3.1.2
+WTForms==3.2.1
+SQLAlchemy==2.0.43
+itsdangerous==2.2.0
+click==8.2.1
+MarkupSafe==2.1.2
+
+# Production WSGI server (needed for Render)
+gunicorn==21.2.0
+
+# Payment and API dependencies (keep these)
+stripe==7.8.0
+requests==2.31.0
+python-dotenv==1.0.0
+
+# Remove problematic packages for deployment:
+# openai==1.3.0  # Commented out - can cause space issues
+# uuid==1.30     # Commented out - built-in module
+
+# AI Model Dependencies (commented out for deployment - too large)
+# transformers>=4.20.0  # Commented out - very large, causes space issues
+# torch>=1.12.0         # Commented out - very large, causes space issues
+# sentence-transformers>=2.2.0  # Commented out - large dependency
+# numpy>=1.21.0         # Commented out - can cause conflicts
+# scikit-learn>=1.0.0   # Commented out - large dependency

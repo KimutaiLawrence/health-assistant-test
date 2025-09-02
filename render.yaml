@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: health-assistant
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.16
+      - key: FLASK_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///health_assistant.db
+      - key: STRIPE_PUBLISHABLE_KEY
+        value: pk_test_your_publishable_key_here
+      - key: STRIPE_SECRET_KEY
+        value: sk_test_your_secret_key_here
+      - key: OPENAI_API_KEY
+        value: your_openai_api_key_here
